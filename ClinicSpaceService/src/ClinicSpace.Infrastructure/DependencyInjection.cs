@@ -1,7 +1,9 @@
 using ClinicSpace.Infrastructure.Persistence;
+using ClinicSpace.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using ClinicSpace.Infrastructure.Repositories;
 
 namespace ClinicSpace.Infrastructure;
 
@@ -19,6 +21,8 @@ public static class DependencyInjection
         }
 
         services.AddDbContext<ClinicSpaceDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddScoped<ISpaceRequestRepository, SpaceRequestRepository>();
+        services.AddScoped<ILocationRepository, LocationRepository>();
         return services;
     }
 }
