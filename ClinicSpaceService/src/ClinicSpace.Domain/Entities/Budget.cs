@@ -24,6 +24,10 @@ namespace ClinicSpace.Domain.Entities
         [MaxLength(100)]
         public string EmailId { get; set; } = string.Empty;
 
+        [MinLength(4)]
+        [MaxLength(6)]
+        public int CostCode { get; set; }
+
         public UserStatus Status { get; set; }
 
         public DateTime CreatedAt { get; set; }

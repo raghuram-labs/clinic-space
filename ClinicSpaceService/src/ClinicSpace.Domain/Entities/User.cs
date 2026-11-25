@@ -33,8 +33,10 @@ public class User
 	[StringLength(100, MinimumLength = 5)]
 	public string EmailId { get; set; } = string.Empty;
 
+	[Required]
 	public UserRole Role { get; set; }
 
+	[Required]
 	public UserStatus Status { get; set; }
 
 	// Store only the salted password hash here, never the plaintext password.

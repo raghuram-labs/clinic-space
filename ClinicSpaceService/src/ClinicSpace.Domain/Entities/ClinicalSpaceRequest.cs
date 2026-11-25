@@ -9,7 +9,7 @@ public class ClinicalSpaceRequest
     public Guid Id { get; set; }
 
     [ForeignKey(nameof(Building))]
-    public Guid BuildingId { get; set; }
+    public int BuildingId { get; set; }
 
     [ForeignKey(nameof(RequestedByUser))]
     public Guid RequestedBy { get; set; }
@@ -17,6 +17,9 @@ public class ClinicalSpaceRequest
     public DateTime RequestedStartDate { get; set; }
 
     public DateTime RequestedEndDate { get; set; }
+
+    [ForeignKey(nameof(Budget))]
+    public Guid BudgetId { get; set; }
 
     public bool IsSinkRequired { get; set; }
 
@@ -36,5 +39,6 @@ public class ClinicalSpaceRequest
 
     public User RequestedByUser { get; set; } = null!;
 
-    //also add IsSinkRequired, IsClinicalCouchRequired, AdditionalInformation, IsActive, CreatedAt, UpdatedAt fields to ClinicalSpaceRequest entity
+    public Budget Budget { get; set; } = null!;
+
 }
