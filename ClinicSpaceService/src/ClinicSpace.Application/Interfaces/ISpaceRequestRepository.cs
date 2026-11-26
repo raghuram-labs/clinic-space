@@ -12,4 +12,11 @@ public interface ISpaceRequestRepository
     Task<IReadOnlyList<SpaceRequestListResponse>> GetByRequesterAsync(
         string requesterId,
         CancellationToken cancellationToken);
+    
+    Task<List<SpaceRequestListResponse>> GetAllRequestsAsync(
+        CancellationToken cancellationToken);
+
+    Task<SpaceRequestActionResponse> UpdateStatusAsync(
+        SpaceRequestActionRequest request,
+        CancellationToken cancellationToken);
 }

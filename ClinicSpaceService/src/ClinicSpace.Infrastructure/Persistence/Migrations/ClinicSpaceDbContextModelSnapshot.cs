@@ -22,14 +22,25 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.HasSequence<int>("BudgetIdSequence")
+                .StartsAt(1000L);
+
+            modelBuilder.HasSequence("ClinicalSpaceRequestIdSequence")
+                .StartsAt(1000L);
+
+            modelBuilder.HasSequence("ClinicalSpaceStatusIdSequence")
+                .StartsAt(1000L)
+                .HasMax(9999999L);
+
             modelBuilder.HasSequence("UserIdSequence")
                 .StartsAt(1000L);
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Budget", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("integer")
+                        .HasDefaultValueSql("nextval('\"BudgetIdSequence\"')");
 
                     b.Property<int>("CostCode")
                         .HasMaxLength(6)
@@ -95,17 +106,19 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.ClinicalSpaceRequest", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasMaxLength(36)
+                        .HasColumnType("character varying(36)")
+                        .HasDefaultValueSql("('CSR' || nextval('\"ClinicalSpaceRequestIdSequence\"')::text)");
 
                     b.Property<string>("AdditionalInformation")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
-                    b.Property<Guid>("BudgetId")
-                        .HasColumnType("uuid");
+                    b.Property<int>("BudgetId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("BuildingId")
                         .HasColumnType("integer");
@@ -150,16 +163,19 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.ClinicalSpaceStatus", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasDefaultValueSql("('CSS' || nextval('\"ClinicalSpaceStatusIdSequence\"')::text)");
 
                     b.Property<string>("ActionTakenBy")
                         .IsRequired()
                         .HasColumnType("character varying(36)");
 
-                    b.Property<Guid>("ClinicalSpaceRequestId")
-                        .HasColumnType("uuid");
+                    b.Property<string>("ClinicalSpaceRequestId")
+                        .IsRequired()
+                        .HasColumnType("character varying(36)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");

@@ -8,7 +8,7 @@ public interface IBudgetService
         CancellationToken cancellationToken);
     
     Task<BudgetResponse> GetByIdAsync(
-        Guid budgetId,
+        int budgetId,
         CancellationToken cancellationToken);
     
     Task<List<BudgetResponse>> GetAllAsync(

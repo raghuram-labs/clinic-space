@@ -11,6 +11,10 @@ public sealed class ClinicalSpaceStatusConfiguration : IEntityTypeConfiguration<
         builder.ToTable("clinical_space_statuses");
         builder.HasKey(status => status.Id);
 
+        builder.Property(status => status.Id)
+            .HasMaxLength(10)
+            .HasDefaultValueSql("('CSS' || nextval('\"ClinicalSpaceStatusIdSequence\"')::text)")
+            .ValueGeneratedOnAdd();
         builder.Property(status => status.ClinicalSpaceRequestId).IsRequired();
         builder.Property(status => status.Status).IsRequired();
         builder.Property(status => status.ActionTakenBy).IsRequired();

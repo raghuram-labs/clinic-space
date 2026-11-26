@@ -7,10 +7,10 @@ namespace ClinicSpace.Domain.Entities;
 public class ClinicalSpaceStatus
 {
     [Key]
-    public Guid Id { get; set; }
+    public string Id { get; set; } = null!;
 
     [ForeignKey(nameof(ClinicalSpaceRequest))]
-    public Guid ClinicalSpaceRequestId { get; set; }
+    public string ClinicalSpaceRequestId { get; set; } = string.Empty;
 
     public SpaceStatus Status { get; set; }
 

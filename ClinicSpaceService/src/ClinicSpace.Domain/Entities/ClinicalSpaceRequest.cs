@@ -6,7 +6,7 @@ namespace ClinicSpace.Domain.Entities;
 public class ClinicalSpaceRequest
 {
     [Key]
-    public Guid Id { get; set; }
+    public string Id { get; set; } = null!;
 
     [ForeignKey(nameof(Building))]
     public int BuildingId { get; set; }
@@ -19,7 +19,7 @@ public class ClinicalSpaceRequest
     public DateTime RequestedEndDate { get; set; }
 
     [ForeignKey(nameof(Budget))]
-    public Guid BudgetId { get; set; }
+    public int BudgetId { get; set; }
 
     public bool IsSinkRequired { get; set; }
 

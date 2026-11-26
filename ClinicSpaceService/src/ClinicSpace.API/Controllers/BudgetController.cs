@@ -18,11 +18,11 @@ public class BudgetController(IBudgetService budgetService) : ControllerBase
         return CreatedAtAction(nameof(CreateBudget), response);
     }
 
-    [HttpGet("{budgetId}")]
+    [HttpGet("{budgetId:int}")]
     [ProducesResponseType<BudgetResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<BudgetResponse>> GetBudgetById(
-        [FromRoute] Guid budgetId,
+        [FromRoute] int budgetId,
         CancellationToken cancellationToken)
     {
         var response = await budgetService.GetByIdAsync(budgetId, cancellationToken);

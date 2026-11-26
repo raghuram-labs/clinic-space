@@ -2,6 +2,6 @@ namespace ClinicSpace.Application.DTO;
 
 public sealed class SpaceRequestCreatedResponse
 {
-    public Guid RequestId { get; init; }
+    public string RequestId { get; init; } = string.Empty;
     public DateTimeOffset CreatedAt { get; init; }
 }

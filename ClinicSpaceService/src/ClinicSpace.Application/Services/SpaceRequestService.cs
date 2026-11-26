@@ -13,7 +13,7 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         ArgumentNullException.ThrowIfNull(request);
 
         if (string.IsNullOrWhiteSpace(request.RequestedBy) ||
-            request.BudgetId == Guid.Empty ||
+            request.BudgetId <= 0 ||
             request.BuildingId <= 0 ||
             request.StartDate == default ||
             request.EndDate <= request.StartDate)
@@ -24,7 +24,6 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         var now = DateTime.UtcNow;
         var entity = new ClinicalSpaceRequest
         {
-            Id = Guid.NewGuid(),
             RequestedBy = request.RequestedBy,
             BuildingId = request.BuildingId,
             RequestedStartDate = request.StartDate.UtcDateTime,
@@ -46,6 +45,11 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         };
     }
 
+    public Task<List<SpaceRequestListResponse>> GetAllRequestsAsync(CancellationToken cancellationToken)
+    {
+        return repository.GetAllRequestsAsync(cancellationToken);
+    }
+
     public Task<IReadOnlyList<SpaceRequestListResponse>> GetRequestsByUserAsync(
         SpaceRequestListRequest queryParameters,
         CancellationToken cancellationToken)
@@ -58,5 +62,18 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         }
 
         return repository.GetByRequesterAsync(queryParameters.UserId, cancellationToken);
+    }
+
+    public Task<SpaceRequestActionResponse> UpdateRequestStatusAsync(SpaceRequestActionRequest request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        if (string.IsNullOrWhiteSpace(request.RequestId) ||
+            string.IsNullOrWhiteSpace(request.ActionTakenBy))
+        {
+            throw new ArgumentException("The space request action contains invalid values.", nameof(request));
+        }
+
+        return repository.UpdateStatusAsync(request, cancellationToken);
     }
 }
