@@ -24,6 +24,7 @@ public static class DependencyInjection
         services.AddScoped<ISpaceRequestRepository, SpaceRequestRepository>();
         services.AddScoped<ILocationRepository, LocationRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IBudgetRepository, BudgetRepository>();
         return services;
     }
 }
