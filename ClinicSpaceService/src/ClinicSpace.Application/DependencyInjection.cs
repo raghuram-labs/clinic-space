@@ -11,6 +11,7 @@ public static class DependencyInjection
         services.AddScoped<ISpaceRequestService, SpaceRequestService>();
         services.AddScoped<ILocationService, LocationService>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IBudgetService, BudgetService>();
         return services;
     }
 }
