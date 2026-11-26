@@ -38,4 +38,25 @@ public sealed class SpaceRequestController(ISpaceRequestService spaceRequestServ
         var responses = await spaceRequestService.GetRequestsByUserAsync(queryParameters, cancellationToken);
         return Ok(responses);
     }
+
+    [HttpGet("all")]
+    [ProducesResponseType<List<SpaceRequestListResponse>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<List<SpaceRequestListResponse>>> GetAllRequests(
+        CancellationToken cancellationToken)
+    {
+        var responses = await spaceRequestService.GetAllRequestsAsync(cancellationToken);
+        return Ok(responses);
+    }
+
+    [HttpPut("update-status")]
+    [ProducesResponseType<SpaceRequestActionResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<SpaceRequestActionResponse>> UpdateRequestStatus(
+        [FromBody] SpaceRequestActionRequest request,
+        CancellationToken cancellationToken)
+    {
+        var response = await spaceRequestService.UpdateRequestStatusAsync(request, cancellationToken);
+        return Ok(response);
+    }
 }

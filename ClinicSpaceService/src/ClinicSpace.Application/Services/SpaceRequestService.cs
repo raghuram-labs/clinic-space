@@ -46,6 +46,11 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         };
     }
 
+    public Task<List<SpaceRequestListResponse>> GetAllRequestsAsync(CancellationToken cancellationToken)
+    {
+        return repository.GetAllRequestsAsync(cancellationToken);
+    }
+
     public Task<IReadOnlyList<SpaceRequestListResponse>> GetRequestsByUserAsync(
         SpaceRequestListRequest queryParameters,
         CancellationToken cancellationToken)
@@ -58,5 +63,18 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         }
 
         return repository.GetByRequesterAsync(queryParameters.UserId, cancellationToken);
+    }
+
+    public Task<SpaceRequestActionResponse> UpdateRequestStatusAsync(SpaceRequestActionRequest request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        if (request.RequestId == Guid.Empty ||
+            string.IsNullOrWhiteSpace(request.ActionTakenBy))
+        {
+            throw new ArgumentException("The space request action contains invalid values.", nameof(request));
+        }
+
+        return repository.UpdateStatusAsync(request, cancellationToken);
     }
 }

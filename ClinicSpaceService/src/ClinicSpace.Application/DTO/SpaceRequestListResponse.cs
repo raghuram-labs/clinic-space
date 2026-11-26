@@ -13,6 +13,7 @@ public class SpaceRequestListResponse
     public DateTimeOffset StartDate { get; init; }
     public DateTimeOffset EndDate { get; init; }
     public string? Status { get; init; }
+    // public string? StatusDescription { get; set; }
     public Guid BudgetId { get; init; }
     public string BudgetFirstName { get; init; } = string.Empty;
     public string BudgetLastName { get; init; } = string.Empty;
