@@ -12,7 +12,7 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (request.RequestedBy == Guid.Empty ||
+        if (string.IsNullOrWhiteSpace(request.RequestedBy) ||
             request.BudgetId == Guid.Empty ||
             request.BuildingId <= 0 ||
             request.StartDate == default ||
@@ -52,7 +52,7 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
     {
         ArgumentNullException.ThrowIfNull(queryParameters);
 
-        if (queryParameters.UserId == Guid.Empty)
+        if (string.IsNullOrWhiteSpace(queryParameters.UserId))
         {
             throw new ArgumentException("A non-empty user ID is required.", nameof(queryParameters));
         }

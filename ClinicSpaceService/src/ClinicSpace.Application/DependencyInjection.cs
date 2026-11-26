@@ -10,6 +10,7 @@ public static class DependencyInjection
     {
         services.AddScoped<ISpaceRequestService, SpaceRequestService>();
         services.AddScoped<ILocationService, LocationService>();
+        services.AddScoped<IUserService, UserService>();
         return services;
     }
 }

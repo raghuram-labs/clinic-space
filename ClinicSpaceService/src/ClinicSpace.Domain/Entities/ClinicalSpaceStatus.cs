@@ -15,7 +15,7 @@ public class ClinicalSpaceStatus
     public SpaceStatus Status { get; set; }
 
     [ForeignKey(nameof(ActionTakenByUser))]
-    public Guid ActionTakenBy { get; set; }
+    public string ActionTakenBy { get; set; } = string.Empty;
 
     [MaxLength(500)]
     public string? StatusNote { get; set; }

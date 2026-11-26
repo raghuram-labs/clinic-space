@@ -21,7 +21,7 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
     }
 
     public async Task<IReadOnlyList<SpaceRequestListResponse>> GetByRequesterAsync(
-        Guid requesterId,
+        string requesterId,
         CancellationToken cancellationToken)
     {
         var requests = await dbContext.ClinicalSpaceRequests

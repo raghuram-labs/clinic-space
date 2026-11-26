@@ -19,7 +19,7 @@ namespace ClinicSpace.Domain.Entities;
 public class User
 {
 	[Key]
-	public Guid Id { get; set; }
+	public string Id { get; set; } = null!;
 
 	[Required]
 	[StringLength(30, MinimumLength = 2)]

@@ -29,7 +29,7 @@ public sealed class SpaceRequestController(ISpaceRequestService spaceRequestServ
         [FromQuery] SpaceRequestListRequest queryParameters,
         CancellationToken cancellationToken)
     {
-        if (queryParameters.UserId == Guid.Empty)
+        if (string.IsNullOrWhiteSpace(queryParameters.UserId))
         {
             ModelState.AddModelError(nameof(queryParameters.UserId), "A non-empty userId is required.");
             return ValidationProblem(ModelState);

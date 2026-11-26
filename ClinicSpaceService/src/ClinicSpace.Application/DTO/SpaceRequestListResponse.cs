@@ -22,7 +22,7 @@ public class SpaceRequestListResponse
     public bool IsSinkRequired { get; init; }
     public bool IsClinicalCouchRequired { get; init; }
     public string AdditionalInfo { get; init; } = string.Empty;
-    public Guid? ActionTakenBy { get; init; }
+    public string? ActionTakenBy { get; init; }
     public string? StatusNotes { get; init; }
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
