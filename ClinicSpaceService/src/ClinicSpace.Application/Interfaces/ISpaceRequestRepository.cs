@@ -10,6 +10,6 @@ public interface ISpaceRequestRepository
         CancellationToken cancellationToken);
 
     Task<IReadOnlyList<SpaceRequestListResponse>> GetByRequesterAsync(
-        Guid requesterId,
+        string requesterId,
         CancellationToken cancellationToken);
 }

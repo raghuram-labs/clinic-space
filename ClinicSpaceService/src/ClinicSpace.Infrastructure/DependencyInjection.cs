@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddDbContext<ClinicSpaceDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<ISpaceRequestRepository, SpaceRequestRepository>();
         services.AddScoped<ILocationRepository, LocationRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
         return services;
     }
 }

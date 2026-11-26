@@ -11,6 +11,10 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.ToTable("users");
         builder.HasKey(user => user.Id);
 
+        builder.Property(user => user.Id)
+            .HasMaxLength(36)
+            .HasDefaultValueSql("('MP' || nextval('\"UserIdSequence\"')::text)")
+            .ValueGeneratedOnAdd();
         builder.Property(user => user.FirstName).IsRequired().HasMaxLength(30);
         builder.Property(user => user.LastName).IsRequired().HasMaxLength(30);
         builder.Property(user => user.EmailId).IsRequired().HasMaxLength(100);

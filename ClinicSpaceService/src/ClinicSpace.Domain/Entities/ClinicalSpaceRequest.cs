@@ -12,7 +12,7 @@ public class ClinicalSpaceRequest
     public int BuildingId { get; set; }
 
     [ForeignKey(nameof(RequestedByUser))]
-    public Guid RequestedBy { get; set; }
+    public string RequestedBy { get; set; } = string.Empty;
 
     public DateTime RequestedStartDate { get; set; }
 

@@ -5,7 +5,8 @@ namespace ClinicSpace.Application.DTO;
 public sealed class CreateSpaceRequestRequest : IValidatableObject
 {
     [Required]
-    public Guid RequestedBy { get; init; }
+    [StringLength(36)]
+    public string RequestedBy { get; init; } = string.Empty;
 
     [Range(1, int.MaxValue)]
     public int BuildingId { get; init; }
@@ -27,7 +28,7 @@ public sealed class CreateSpaceRequestRequest : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (RequestedBy == Guid.Empty)
+        if (string.IsNullOrWhiteSpace(RequestedBy))
         {
             yield return new ValidationResult(
                 "A non-empty requester ID is required.",

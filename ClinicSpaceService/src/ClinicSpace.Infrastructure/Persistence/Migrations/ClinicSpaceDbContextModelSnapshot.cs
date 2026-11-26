@@ -22,6 +22,9 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.HasSequence("UserIdSequence")
+                .StartsAt(1000L);
+
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Budget", b =>
                 {
                     b.Property<Guid>("Id")
@@ -119,8 +122,9 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsSinkRequired")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid>("RequestedBy")
-                        .HasColumnType("uuid");
+                    b.Property<string>("RequestedBy")
+                        .IsRequired()
+                        .HasColumnType("character varying(36)");
 
                     b.Property<DateTime>("RequestedEndDate")
                         .HasColumnType("timestamp with time zone");
@@ -150,8 +154,9 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("ActionTakenBy")
-                        .HasColumnType("uuid");
+                    b.Property<string>("ActionTakenBy")
+                        .IsRequired()
+                        .HasColumnType("character varying(36)");
 
                     b.Property<Guid>("ClinicalSpaceRequestId")
                         .HasColumnType("uuid");
@@ -223,9 +228,11 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.User", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasMaxLength(36)
+                        .HasColumnType("character varying(36)")
+                        .HasDefaultValueSql("('MP' || nextval('\"UserIdSequence\"')::text)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
