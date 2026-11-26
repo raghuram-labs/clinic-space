@@ -2,7 +2,7 @@ namespace ClinicSpace.Application.DTO;
 
 public class SpaceRequestListResponse
 {
-    public Guid RequestId { get; init; }
+    public string RequestId { get; init; } = string.Empty;
     public string RequesterFirstName { get; init; } = string.Empty;
     public string RequesterLastName { get; init; } = string.Empty;
     public string RequesterEmail { get; init; } = string.Empty;
@@ -14,7 +14,7 @@ public class SpaceRequestListResponse
     public DateTimeOffset EndDate { get; init; }
     public string? Status { get; init; }
     // public string? StatusDescription { get; set; }
-    public Guid BudgetId { get; init; }
+    public int BudgetId { get; init; }
     public string BudgetFirstName { get; init; } = string.Empty;
     public string BudgetLastName { get; init; } = string.Empty;
     public string BudgetEmail { get; init; } = string.Empty;

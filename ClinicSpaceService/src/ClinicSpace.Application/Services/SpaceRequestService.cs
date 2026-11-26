@@ -13,7 +13,7 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         ArgumentNullException.ThrowIfNull(request);
 
         if (string.IsNullOrWhiteSpace(request.RequestedBy) ||
-            request.BudgetId == Guid.Empty ||
+            request.BudgetId <= 0 ||
             request.BuildingId <= 0 ||
             request.StartDate == default ||
             request.EndDate <= request.StartDate)
@@ -24,7 +24,6 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
         var now = DateTime.UtcNow;
         var entity = new ClinicalSpaceRequest
         {
-            Id = Guid.NewGuid(),
             RequestedBy = request.RequestedBy,
             BuildingId = request.BuildingId,
             RequestedStartDate = request.StartDate.UtcDateTime,
@@ -69,7 +68,7 @@ public sealed class SpaceRequestService(ISpaceRequestRepository repository) : IS
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (request.RequestId == Guid.Empty ||
+        if (string.IsNullOrWhiteSpace(request.RequestId) ||
             string.IsNullOrWhiteSpace(request.ActionTakenBy))
         {
             throw new ArgumentException("The space request action contains invalid values.", nameof(request));

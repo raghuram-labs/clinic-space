@@ -14,6 +14,9 @@ public sealed class BudgetConfiguration : IEntityTypeConfiguration<Budget>
                 "\"CostCode\" BETWEEN 1000 AND 999999"));
         builder.HasKey(budget => budget.Id);
 
+        builder.Property(budget => budget.Id)
+            .HasDefaultValueSql("nextval('\"BudgetIdSequence\"')")
+            .ValueGeneratedOnAdd();
         builder.Property(budget => budget.FirstName).IsRequired().HasMaxLength(30);
         builder.Property(budget => budget.LastName).IsRequired().HasMaxLength(30);
         builder.Property(budget => budget.EmailId).IsRequired().HasMaxLength(100);

@@ -15,7 +15,12 @@ public sealed class ClinicSpaceDbContext(DbContextOptions<ClinicSpaceDbContext> 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasSequence<int>("BudgetIdSequence").StartsAt(1000);
         modelBuilder.HasSequence<long>("UserIdSequence").StartsAt(1000);
+        modelBuilder.HasSequence<long>("ClinicalSpaceRequestIdSequence").StartsAt(1000);
+        modelBuilder.HasSequence<long>("ClinicalSpaceStatusIdSequence")
+            .StartsAt(1000)
+            .HasMax(9_999_999);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClinicSpaceDbContext).Assembly);
     }
 }

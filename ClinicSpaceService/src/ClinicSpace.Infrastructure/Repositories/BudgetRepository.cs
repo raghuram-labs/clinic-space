@@ -40,7 +40,7 @@ public class BudgetRepository : IBudgetRepository
         return budgetResponse;
     }
 
-    public async Task<BudgetResponse> GetByIdAsync(Guid budgetId, CancellationToken cancellationToken)
+    public async Task<BudgetResponse> GetByIdAsync(int budgetId, CancellationToken cancellationToken)
     {
         var budget = await _dbContext.Budgets.FindAsync(budgetId, cancellationToken) ?? throw new InvalidOperationException("Budget not found");
         

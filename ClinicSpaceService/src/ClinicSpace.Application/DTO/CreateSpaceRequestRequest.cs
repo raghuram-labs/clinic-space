@@ -15,8 +15,8 @@ public sealed class CreateSpaceRequestRequest : IValidatableObject
 
     public DateTimeOffset EndDate { get; init; }
 
-    [Required]
-    public Guid BudgetId { get; init; }
+    [Range(1, int.MaxValue)]
+    public int BudgetId { get; init; }
 
     public bool IsSinkRequired { get; init; }
 
@@ -35,7 +35,7 @@ public sealed class CreateSpaceRequestRequest : IValidatableObject
                 [nameof(RequestedBy)]);
         }
 
-        if (BudgetId == Guid.Empty)
+        if (BudgetId <= 0)
         {
             yield return new ValidationResult(
                 "A non-empty budget ID is required.",

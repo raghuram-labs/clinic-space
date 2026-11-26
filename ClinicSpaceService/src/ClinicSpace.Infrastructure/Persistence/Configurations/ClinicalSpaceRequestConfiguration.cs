@@ -11,6 +11,10 @@ public sealed class ClinicalSpaceRequestConfiguration : IEntityTypeConfiguration
         builder.ToTable("clinical_space_requests");
         builder.HasKey(request => request.Id);
 
+        builder.Property(request => request.Id)
+            .HasMaxLength(36)
+            .HasDefaultValueSql("('CSR' || nextval('\"ClinicalSpaceRequestIdSequence\"')::text)")
+            .ValueGeneratedOnAdd();
         builder.Property(request => request.BuildingId).IsRequired();
         builder.Property(request => request.RequestedBy).IsRequired();
         builder.Property(request => request.BudgetId).IsRequired();

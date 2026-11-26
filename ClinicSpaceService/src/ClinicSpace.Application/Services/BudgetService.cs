@@ -28,7 +28,7 @@ public class BudgetService : IBudgetService
         return budgetResponse;
     }
 
-    public Task<BudgetResponse> GetByIdAsync(Guid budgetId, CancellationToken cancellationToken)
+    public Task<BudgetResponse> GetByIdAsync(int budgetId, CancellationToken cancellationToken)
     {
         var budgetResponse = _budgetRepository.GetByIdAsync(budgetId, cancellationToken);
         return budgetResponse;
