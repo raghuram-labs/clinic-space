@@ -1,6 +1,32 @@
 @ClinicSpace.API_HostAddress = http://localhost:5190
 
-GET {{ClinicSpace.API_HostAddress}}/weatherforecast/
+# Configure Jwt:SigningKey through the Jwt__SigningKey environment variable (minimum 32 UTF-8 bytes).
+
+### Log in and receive a JWT
+# @name login
+POST {{ClinicSpace.API_HostAddress}}/api/v1/user/login
+Content-Type: application/json
+
+{
+  "emailId": "user@example.com",
+  "password": "replace-with-password"
+}
+
+### Access a protected API with the login token
+@accessToken = {{login.response.body.$.accessToken}}
+GET {{ClinicSpace.API_HostAddress}}/api/v1/user
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
+### Create a user without a token
+POST {{ClinicSpace.API_HostAddress}}/api/v1/user
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Example",
+  "emailId": "alex@example.com",
+  "role": 1,
+  "password": "replace-with-password"
+}
 ###

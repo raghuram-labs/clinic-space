@@ -1,9 +1,11 @@
 using ClinicSpace.Application.DTO;
 using ClinicSpace.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicSpace.API.Controllers;
 [ApiController]
+[Authorize]
 [Route("api/v1/location")]
 public class LocationController(ILocationService locationService) : ControllerBase
 {
