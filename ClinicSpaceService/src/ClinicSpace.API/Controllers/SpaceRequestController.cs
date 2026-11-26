@@ -1,10 +1,13 @@
+using System.Security.Claims;
 using ClinicSpace.Application.DTO;
 using ClinicSpace.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicSpace.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/v1/space-request")]
 public sealed class SpaceRequestController(ISpaceRequestService spaceRequestService) : ControllerBase
 {
@@ -29,13 +32,17 @@ public sealed class SpaceRequestController(ISpaceRequestService spaceRequestServ
         [FromQuery] SpaceRequestListRequest queryParameters,
         CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(queryParameters.UserId))
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            ModelState.AddModelError(nameof(queryParameters.UserId), "A non-empty userId is required.");
-            return ValidationProblem(ModelState);
+            return Unauthorized();
         }
 
-        var responses = await spaceRequestService.GetRequestsByUserAsync(queryParameters, cancellationToken);
+        var query = new SpaceRequestListRequest { UserId = userId };
+            
+        var responses = await spaceRequestService.GetRequestsByUserAsync(query, cancellationToken);
+        
         return Ok(responses);
     }
 
