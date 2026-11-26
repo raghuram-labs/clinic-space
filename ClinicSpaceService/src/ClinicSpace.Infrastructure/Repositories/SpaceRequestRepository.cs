@@ -1,4 +1,5 @@
 using ClinicSpace.Application.DTO;
+using ClinicSpace.Application.Exceptions;
 using ClinicSpace.Application.Interfaces;
 using ClinicSpace.Domain.Entities;
 using ClinicSpace.Domain.Enums;
@@ -177,7 +178,7 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
 
         if (spaceRequest == null)
         {
-            throw new InvalidOperationException($"Space request with ID {request.RequestId} not found.");
+            throw new ResourceNotFoundException($"Space request with ID {request.RequestId} not found.");
         }
 
         var newStatus = new ClinicalSpaceStatus

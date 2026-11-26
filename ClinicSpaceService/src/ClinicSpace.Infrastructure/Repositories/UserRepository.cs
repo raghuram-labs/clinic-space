@@ -1,19 +1,23 @@
 using System.Text.Json.Serialization;
 using ClinicSpace.Application.DTO;
+using ClinicSpace.Application.Exceptions;
 using ClinicSpace.Application.Interfaces;
 using ClinicSpace.Domain.Enums;
 using ClinicSpace.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace ClinicSpace.Infrastructure.Repositories;
 
 public class UserRepository : IUserRepository
 {
     private readonly ClinicSpaceDbContext _dbContext;
+    private readonly ILogger<UserRepository> _logger;
 
-    public UserRepository(ClinicSpaceDbContext dbContext)
+    public UserRepository(ClinicSpaceDbContext dbContext, ILogger<UserRepository> logger)
     {
         _dbContext = dbContext;
+        _logger = logger;
     }
     
     public async Task<UserResponse> AddAsync(UserRequest request, CancellationToken cancellationToken)
@@ -47,9 +51,13 @@ public class UserRepository : IUserRepository
 
     public async Task<UserResponse> GetByIdAsync(string userId, CancellationToken cancellationToken)
     {
+        _logger.LogInformation("Retrieving user for user {UserId}", userId);
         var user = await _dbContext.Users.FindAsync(userId, cancellationToken);
         if (user == null)
-            throw new InvalidOperationException("User not found");
+        {
+            _logger.LogWarning("User with ID {UserId} not found.", userId);
+            throw new ResourceNotFoundException($"User {userId} not found.");
+        }
 
         return new UserResponse
         {
@@ -84,9 +92,9 @@ public class UserRepository : IUserRepository
 
     public async Task<UserResponse> GetLoginAsync(LoginRequest request, CancellationToken cancellationToken)
     {
-        var user = _dbContext.Users.FirstOrDefault(u => u.EmailId == request.EmailId && u.Password == request.Password) ?? throw new InvalidOperationException("Invalid email or password");
+        var user = _dbContext.Users.FirstOrDefault(u => u.EmailId == request.EmailId && u.Password == request.Password) ?? throw new AuthenticationFailedException("Invalid email or password.");
         if (user.Status == UserStatus.Inactive)
-            throw new InvalidOperationException("User is inactive");
+            throw new AuthenticationFailedException("User is inactive.");
 
         var userResponse = new UserResponse
         {

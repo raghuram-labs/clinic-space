@@ -1,4 +1,5 @@
 using ClinicSpace.Application.DTO;
+using ClinicSpace.Application.Exceptions;
 using ClinicSpace.Application.Interfaces;
 using ClinicSpace.Infrastructure.Persistence;
 
@@ -91,14 +92,14 @@ public class LocationRepository : ILocationRepository
             RegionId = bsr.Region.Id,
             RegionName = bsr.Region.Name
         })
-        .FirstOrDefault() ?? throw new Exception($"Location with Building ID {buildingId} not found.");
+        .FirstOrDefault() ?? throw new ResourceNotFoundException($"Location with Building ID {buildingId} not found.");
 
         return location;
     }
 
     public async Task<RegionResponse> GetRegionByIdAsync(int regionId, CancellationToken cancellationToken)
     {
-        var region = _dbContext.Regions.FirstOrDefault(r => r.Id == regionId) ?? throw new Exception($"Region with ID {regionId} not found.");
+        var region = _dbContext.Regions.FirstOrDefault(r => r.Id == regionId) ?? throw new ResourceNotFoundException($"Region with ID {regionId} not found.");
         var regionResponse = new RegionResponse
         {
             Id = region.Id,
@@ -109,7 +110,7 @@ public class LocationRepository : ILocationRepository
 
     public async Task<SiteResponse> GetSiteByIdAsync(int siteId, CancellationToken cancellationToken)
     {
-        var site = _dbContext.Sites.FirstOrDefault(s => s.Id == siteId) ?? throw new Exception($"Site with ID {siteId} not found.");
+        var site = _dbContext.Sites.FirstOrDefault(s => s.Id == siteId) ?? throw new ResourceNotFoundException($"Site with ID {siteId} not found.");
         var siteResponse = new SiteResponse
         {
             Id = site.Id,
@@ -122,7 +123,7 @@ public class LocationRepository : ILocationRepository
 
     public async Task<BuildingResponse> GetBuildingByIdAsync(int buildingId, CancellationToken cancellationToken)
     {
-        var building = _dbContext.Buildings.FirstOrDefault(b => b.Id == buildingId) ?? throw new Exception($"Building with ID {buildingId} not found.");
+        var building = _dbContext.Buildings.FirstOrDefault(b => b.Id == buildingId) ?? throw new ResourceNotFoundException($"Building with ID {buildingId} not found.");
         var buildingResponse = new BuildingResponse
         {
             Id = building.Id,

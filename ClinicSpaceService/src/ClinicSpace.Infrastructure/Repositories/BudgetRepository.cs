@@ -1,4 +1,5 @@
 using ClinicSpace.Application.DTO;
+using ClinicSpace.Application.Exceptions;
 using ClinicSpace.Application.Interfaces;
 using ClinicSpace.Domain.Enums;
 using ClinicSpace.Infrastructure.Persistence;
@@ -42,7 +43,7 @@ public class BudgetRepository : IBudgetRepository
 
     public async Task<BudgetResponse> GetByIdAsync(int budgetId, CancellationToken cancellationToken)
     {
-        var budget = await _dbContext.Budgets.FindAsync(budgetId, cancellationToken) ?? throw new InvalidOperationException("Budget not found");
+        var budget = await _dbContext.Budgets.FindAsync(budgetId, cancellationToken) ?? throw new ResourceNotFoundException("Budget not found.");
         
         return new BudgetResponse
         {
@@ -75,7 +76,7 @@ public class BudgetRepository : IBudgetRepository
 
     public async Task<BudgetResponse> GetByCostCodeAsync(int costCode, CancellationToken cancellationToken)
     {
-        var budget = await _dbContext.Budgets.FirstOrDefaultAsync(b => (int)b.CostCode == (int)costCode, cancellationToken) ?? throw new InvalidOperationException("Budget not found");
+        var budget = await _dbContext.Budgets.FirstOrDefaultAsync(b => (int)b.CostCode == (int)costCode, cancellationToken) ?? throw new ResourceNotFoundException("Budget not found.");
         
         return new BudgetResponse
         {

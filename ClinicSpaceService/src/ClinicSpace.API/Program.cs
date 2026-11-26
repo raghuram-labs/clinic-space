@@ -5,6 +5,7 @@ using NSwag.AspNetCore;
 using ClinicSpace.Application;
 using ClinicSpace.Infrastructure;
 using ClinicSpace.API.Authentication;
+using ClinicSpace.API.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -56,6 +57,8 @@ builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
