@@ -11,16 +11,16 @@ public class EmailNotificationService : IEmailNotificationService
         _emailSender = emailSender;
     }
 
-    public async Task<string> SendEmailNotificationAsync(string to, string from, string subject, string body, CancellationToken cancellationToken)
+    public async Task SendEmailNotificationAsync(string recipients, string sender, string subject, string body, CancellationToken cancellationToken)
     {
         var emailMessage = new EmailMessage
         {
-            To = to,
+            Recipients = recipients,
             Subject = subject,
             Body = body,
-            From = from
+            Sender = sender
         };
 
-        return await _emailSender.SendEmailAsync(emailMessage, cancellationToken);
+        await _emailSender.SendEmailAsync(emailMessage, cancellationToken);
     }
 }
