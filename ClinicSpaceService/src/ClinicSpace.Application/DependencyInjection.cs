@@ -1,4 +1,5 @@
 using ClinicSpace.Application.Interfaces;
+using ClinicSpace.Application.Notification.Interfaces;
 using ClinicSpace.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +13,7 @@ public static class DependencyInjection
         services.AddScoped<ILocationService, LocationService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IBudgetService, BudgetService>();
+        services.AddScoped<IEmailNotificationService, EmailNotificationService>();
         return services;
     }
 }
