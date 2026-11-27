@@ -172,9 +172,8 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
 
     public async Task<SpaceRequestActionResponse> UpdateStatusAsync(SpaceRequestActionRequest request, CancellationToken cancellationToken)
     {
-        var spaceRequest = dbContext.ClinicalSpaceRequests
-            .FirstOrDefault(r => r.Id == request.RequestId);
-            // .Include(r => r.ClinicalSpaceStatuses);
+        var spaceRequest = await dbContext.ClinicalSpaceRequests
+            .FirstOrDefaultAsync(r => r.Id == request.RequestId, cancellationToken);
 
         if (spaceRequest == null)
         {
@@ -193,20 +192,34 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
         await dbContext.ClinicalSpaceStatuses.AddAsync(newStatus, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);
 
-var latestStatus = dbContext.ClinicalSpaceStatuses
-            .Where(s => s.ClinicalSpaceRequestId == request.RequestId)
-            .OrderByDescending(s => s.CreatedAt)
-            .ThenByDescending(s => s.Id)
-            .FirstOrDefault();
-
-        return latestStatus != null
-            ? new SpaceRequestActionResponse
+        var updatedStatusResponse = await (
+            from css in dbContext.ClinicalSpaceStatuses
+            join csr in dbContext.ClinicalSpaceRequests
+                on css.ClinicalSpaceRequestId equals csr.Id
+            join actionTakenByUser in dbContext.Users
+                on css.ActionTakenBy equals actionTakenByUser.Id
+            join requestedByUser in dbContext.Users
+                on csr.RequestedBy equals requestedByUser.Id
+            where css.Id == newStatus.Id
+            select new SpaceRequestActionResponse
             {
-                RequestId = latestStatus.ClinicalSpaceRequestId,
-                ActionTakenBy = latestStatus.ActionTakenBy,
-                StatusNotes = latestStatus.StatusNote,
-                Status = latestStatus.Status
-            }
-            : throw new InvalidOperationException($"Failed to retrieve the latest status for space request with ID {request.RequestId}.");
+                RequestId = csr.Id,
+                ClinicalSpaceStatusId = css.Id,
+                ClinicalSpaceRequestId = csr.Id,
+                ActionTakenBy = actionTakenByUser.Id,
+                ActionTakenByFirstName = actionTakenByUser.FirstName,
+                ActionTakenByLastName = actionTakenByUser.LastName,
+                ActionTakenByEmail = actionTakenByUser.EmailId,
+                StatusNotes = css.StatusNote,
+                Status = css.Status,
+                RequestedBy = requestedByUser.Id,
+                RequestedByFirstName = requestedByUser.FirstName,
+                RequestedByLastName = requestedByUser.LastName,
+                RequestedByEmail = requestedByUser.EmailId
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+
+        return updatedStatusResponse
+            ?? throw new InvalidOperationException($"Failed to retrieve the updated status for space request with ID {request.RequestId}.");
     }
 }

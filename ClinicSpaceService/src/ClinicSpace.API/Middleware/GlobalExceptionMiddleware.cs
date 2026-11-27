@@ -39,6 +39,9 @@ public class GlobalExceptionMiddleware
             ResourceNotFoundException =>
                 (HttpStatusCode.NotFound, exception.Message),
 
+            AuthenticationFailedException =>
+                (HttpStatusCode.Unauthorized, exception.Message),
+
             // BusinessException =>
             //     (HttpStatusCode.BadRequest, exception.Message),
 

@@ -1,9 +1,11 @@
 using ClinicSpace.Infrastructure.Persistence;
 using ClinicSpace.Application.Interfaces;
+using ClinicSpace.Application.Notification.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ClinicSpace.Infrastructure.Repositories;
+using ClinicSpace.Infrastructure.Notification.Email;
 
 namespace ClinicSpace.Infrastructure;
 
@@ -25,6 +27,8 @@ public static class DependencyInjection
         services.AddScoped<ILocationRepository, LocationRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IBudgetRepository, BudgetRepository>();
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+
         return services;
     }
 }
