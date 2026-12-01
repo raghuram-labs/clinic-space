@@ -35,6 +35,13 @@ function formatDate(value: string): string {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString();
 }
 
+function formatDateTime(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
 function ViewIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="request-action-icon">
@@ -53,7 +60,7 @@ export default function Dashboard() {
   const [error, setError] = useState('');
 
   const loadRequests = useCallback(async () => {
-    if (!session?.accessToken || !user?.emailId) {
+    if (!session?.accessToken || !user?.id) {
       setRequests([]);
       setIsLoading(false);
       setError('Your session is missing required account information. Please sign in again.');
@@ -63,7 +70,11 @@ export default function Dashboard() {
     setIsLoading(true);
     setError('');
     try {
-      const response = await fetch('/api/v1/space-request/all', {
+      const isAdmin = user.roleDescription.trim().toLocaleLowerCase() === 'admin';
+      const endpoint = isAdmin
+        ? '/api/v1/space-request/all'
+        : `/api/v1/space-request?UserId=${encodeURIComponent(user.id)}`;
+      const response = await fetch(endpoint, {
         headers: { Authorization: `Bearer ${session.accessToken}` },
       });
       if (!response.ok) {
@@ -71,12 +82,7 @@ export default function Dashboard() {
       }
 
       const allRequests: SpaceRequest[] = await response.json();
-      const requesterEmail = user.emailId.toLocaleLowerCase();
-      setRequests(
-        allRequests.filter(
-          (request) => request.requesterEmail?.toLocaleLowerCase() === requesterEmail
-        )
-      );
+      setRequests(allRequests.filter((request) => request.isActive === true));
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -86,7 +92,7 @@ export default function Dashboard() {
     } finally {
       setIsLoading(false);
     }
-  }, [session?.accessToken, user?.emailId]);
+  }, [session?.accessToken, user?.id, user?.roleDescription]);
 
   useEffect(() => {
     void loadRequests();
@@ -153,6 +159,7 @@ export default function Dashboard() {
                     <th scope="col">Request ID</th>
                     <th scope="col">Region</th>
                     <th scope="col">Site</th>
+                    <th scope="col">Building</th>
                     <th scope="col">Start Date</th>
                     <th scope="col">End Date</th>
                     <th scope="col">Status</th>
@@ -165,6 +172,7 @@ export default function Dashboard() {
                       <td>{request.requestId}</td>
                       <td>{request.region}</td>
                       <td>{request.site}</td>
+                      <td>{request.building}</td>
                       <td>{formatDate(request.startDate)}</td>
                       <td>{formatDate(request.endDate)}</td>
                       <td>{request.status || 'Pending'}</td>
@@ -216,8 +224,8 @@ export default function Dashboard() {
               <dt>Region</dt><dd>{selectedRequest.region}</dd>
               <dt>Site</dt><dd>{selectedRequest.site}</dd>
               <dt>Building</dt><dd>{selectedRequest.building}</dd>
-              <dt>Start date</dt><dd>{formatDate(selectedRequest.startDate)}</dd>
-              <dt>End date</dt><dd>{formatDate(selectedRequest.endDate)}</dd>
+              <dt>Start date and time</dt><dd>{formatDateTime(selectedRequest.startDate)}</dd>
+              <dt>End date and time</dt><dd>{formatDateTime(selectedRequest.endDate)}</dd>
               <dt>Status</dt><dd>{selectedRequest.status || 'Pending'}</dd>
               <dt>Request active</dt><dd>{selectedRequest.isActive ? 'Yes' : 'No'}</dd>
               <dt>Budget contact</dt>
