@@ -1,6 +1,10 @@
-using ClinicSpace.Domain.Entities;
-
 namespace ClinicSpace.Application.DTO;
-public class SiteResponse: Site{
-    
+
+/// <summary>Represents a site and its associated buildings.</summary>
+public sealed record SiteResponse
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public int RegionId { get; init; }
+    public List<BuildingListResponse> Buildings { get; init; } = [];
 }

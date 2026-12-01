@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicSpace.API.Controllers;
 [ApiController]
-[Authorize]
+// [Authorize]
 [Route("api/v1/location")]
 public class LocationController(ILocationService locationService) : ControllerBase
 {
@@ -43,7 +43,7 @@ public class LocationController(ILocationService locationService) : ControllerBa
     }
 
     [HttpGet("region/{regionId}")]
-    [ProducesResponseType<LocationResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RegionResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<RegionResponse>> GetRegionById(
         [FromRoute] int regionId,
@@ -53,8 +53,17 @@ public class LocationController(ILocationService locationService) : ControllerBa
         return Ok(response);
     }
 
+    [HttpGet("region")]
+    [ProducesResponseType<List<RegionListResponse>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<RegionListResponse>>> GetRegions(
+        CancellationToken cancellationToken)
+    {
+        var response = await locationService.GetRegionsAsync(cancellationToken);
+        return Ok(response);
+    }
+
     [HttpGet("site/{siteId}")]
-    [ProducesResponseType<LocationResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<SiteResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<SiteResponse>> GetSiteById(
         [FromRoute] int siteId,

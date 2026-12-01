@@ -38,6 +38,11 @@ public class LocationService : ILocationService
         return regionResponse;
     }
 
+    public Task<List<RegionListResponse>> GetRegionsAsync(CancellationToken cancellationToken)
+    {
+        return _locationRepository.GetRegionsAsync(cancellationToken);
+    }
+
     public Task<SiteResponse> GetSiteByIdAsync(int siteId, CancellationToken cancellationToken)
     {
         var siteResponse = _locationRepository.GetSiteByIdAsync(siteId, cancellationToken);
