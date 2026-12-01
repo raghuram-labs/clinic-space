@@ -30,3 +30,18 @@ Content-Type: application/json
   "password": "replace-with-password"
 }
 ###
+
+### Get all regions
+GET {{ClinicSpace.API_HostAddress}}/api/v1/location/region
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Get a region and its associated sites
+GET {{ClinicSpace.API_HostAddress}}/api/v1/location/region/1
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Get a site and its associated buildings
+GET {{ClinicSpace.API_HostAddress}}/api/v1/location/site/1
+Authorization: Bearer {{accessToken}}
+Accept: application/json

@@ -16,6 +16,8 @@ public interface ILocationRepository
     Task<RegionResponse> GetRegionByIdAsync(
         int regionId,
         CancellationToken cancellationToken);
+    Task<List<RegionListResponse>> GetRegionsAsync(
+        CancellationToken cancellationToken);
     Task<SiteResponse> GetSiteByIdAsync(
         int siteId,
         CancellationToken cancellationToken);
@@ -26,4 +28,3 @@ public interface ILocationRepository
             int buildingId,
             CancellationToken cancellationToken);
 }
-

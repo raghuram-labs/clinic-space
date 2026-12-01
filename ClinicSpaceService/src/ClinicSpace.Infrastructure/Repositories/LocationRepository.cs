@@ -2,6 +2,7 @@ using ClinicSpace.Application.DTO;
 using ClinicSpace.Application.Exceptions;
 using ClinicSpace.Application.Interfaces;
 using ClinicSpace.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClinicSpace.Infrastructure.Repositories;
 
@@ -99,25 +100,49 @@ public class LocationRepository : ILocationRepository
 
     public async Task<RegionResponse> GetRegionByIdAsync(int regionId, CancellationToken cancellationToken)
     {
-        var region = _dbContext.Regions.FirstOrDefault(r => r.Id == regionId) ?? throw new ResourceNotFoundException($"Region with ID {regionId} not found.");
-        var regionResponse = new RegionResponse
+        var region = await _dbContext.Regions
+            .AsNoTracking()
+            .Include(r => r.Sites)
+            .FirstOrDefaultAsync(r => r.Id == regionId, cancellationToken)
+            ?? throw new ResourceNotFoundException($"Region with ID {regionId} not found.");
+
+        return new RegionResponse
         {
             Id = region.Id,
-            Name = region.Name
+            Name = region.Name,
+            Sites = region.Sites
+                .OrderBy(site => site.Id)
+                .Select(site => new SiteListResponse(site.Id, site.Name))
+                .ToList()
         };
-        return regionResponse;
+    }
+
+    public Task<List<RegionListResponse>> GetRegionsAsync(CancellationToken cancellationToken)
+    {
+        return _dbContext.Regions
+            .AsNoTracking()
+            .OrderBy(region => region.Id)
+            .Select(region => new RegionListResponse(region.Id, region.Name))
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<SiteResponse> GetSiteByIdAsync(int siteId, CancellationToken cancellationToken)
     {
-        var site = _dbContext.Sites.FirstOrDefault(s => s.Id == siteId) ?? throw new ResourceNotFoundException($"Site with ID {siteId} not found.");
-        var siteResponse = new SiteResponse
-        {
-            Id = site.Id,
-            Name = site.Name,
-            RegionId = site.RegionId
-        };
-        return siteResponse;
+        return await _dbContext.Sites
+            .AsNoTracking()
+            .Where(site => site.Id == siteId)
+            .Select(site => new SiteResponse
+            {
+                Id = site.Id,
+                Name = site.Name,
+                RegionId = site.RegionId,
+                Buildings = site.Buildings
+                    .OrderBy(building => building.Id)
+                    .Select(building => new BuildingListResponse(building.Id, building.Name))
+                    .ToList()
+            })
+            .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new ResourceNotFoundException($"Site with ID {siteId} not found.");
     }
 
 
