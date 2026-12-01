@@ -128,8 +128,7 @@ export default function Dashboard() {
           <button
             className="new-request-button"
             type="button"
-            disabled
-            title="Request creation will be available soon"
+            onClick={() => navigate('/requests/new')}
           >
             New Request
           </button>
