@@ -22,8 +22,7 @@ public sealed class CreateSpaceRequestRequest : IValidatableObject
 
     public bool IsClinicalCouchRequired { get; init; }
 
-    [Required]
-    [StringLength(30, MinimumLength = 5)]
+    [StringLength(30)]
     public string AdditionalInfo { get; init; } = string.Empty;
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
