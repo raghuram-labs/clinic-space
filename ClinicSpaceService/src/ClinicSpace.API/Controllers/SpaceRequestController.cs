@@ -66,21 +66,14 @@ public sealed class SpaceRequestController(ISpaceRequestService spaceRequestServ
     {
         var response = await spaceRequestService.UpdateRequestStatusAsync(request, cancellationToken);
 
-        // var message = await emailNotificationService.SendEmailNotificationAsync(
-        //     to: response.RequestedByEmail,
-        //     from:response.ActionTakenByEmail,
-        //     subject: "Space Request Status Updated",
-        //     body: $"Your space request status has been updated to {response.Status}.",
-        //     cancellationToken
-        // );
+        await emailNotificationService.SendEmailNotificationAsync(
+            response.RequestedByEmail,
+            response.ActionTakenByEmail,
+            "Space Request Status Updated",
+            $"Your space request status has been updated to {response.Status}.",
+            cancellationToken
+        );
 
-        await emailNotificationService.SendEmailNotificationAsync(response.RequestedByEmail,
-        response.ActionTakenByEmail,
-        "Space Request Status Updated",
-        $"Your space request status has been updated to {response.Status}.",
-        
-        cancellationToken);
-        
         var actionResponse = new ClinicSpaceActionResponse
         {
             RequestId=response.RequestId,
@@ -98,7 +91,7 @@ public sealed class SpaceRequestController(ISpaceRequestService spaceRequestServ
             RequestedByEmail=response.RequestedByEmail,
             EmailResponse="Email notification sent successfully."
         };
-        
+
         return Ok(actionResponse);
     }
 }

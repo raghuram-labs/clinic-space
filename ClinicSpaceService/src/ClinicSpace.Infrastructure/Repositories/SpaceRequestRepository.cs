@@ -180,16 +180,29 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
             throw new ResourceNotFoundException($"Space request with ID {request.RequestId} not found.");
         }
 
-        var newStatus = new ClinicalSpaceStatus
-        {
-            ClinicalSpaceRequestId = request.RequestId,
-            Status = request.Status,
-            ActionTakenBy = request.ActionTakenBy,
-            StatusNote = request.StatusNotes,
-            CreatedAt = DateTime.UtcNow
-        };
+        var status = await dbContext.ClinicalSpaceStatuses
+            .Where(item => item.ClinicalSpaceRequestId == request.RequestId)
+            .OrderByDescending(item => item.CreatedAt)
+            .ThenByDescending(item => item.Id)
+            .FirstOrDefaultAsync(cancellationToken);
 
-        await dbContext.ClinicalSpaceStatuses.AddAsync(newStatus, cancellationToken);
+        var now = DateTime.UtcNow;
+        if (status is null)
+        {
+            status = new ClinicalSpaceStatus
+            {
+                ClinicalSpaceRequestId = request.RequestId,
+                CreatedAt = now
+            };
+
+            await dbContext.ClinicalSpaceStatuses.AddAsync(status, cancellationToken);
+        }
+
+        status.Status = request.Status;
+        status.ActionTakenBy = request.ActionTakenBy;
+        status.StatusNote = request.StatusNotes;
+        status.UpdatedAt = now;
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var updatedStatusResponse = await (
@@ -200,7 +213,7 @@ public sealed class SpaceRequestRepository(ClinicSpaceDbContext dbContext) : ISp
                 on css.ActionTakenBy equals actionTakenByUser.Id
             join requestedByUser in dbContext.Users
                 on csr.RequestedBy equals requestedByUser.Id
-            where css.Id == newStatus.Id
+            where css.Id == status.Id
             select new SpaceRequestActionResponse
             {
                 RequestId = csr.Id,
