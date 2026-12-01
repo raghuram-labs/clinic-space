@@ -108,6 +108,10 @@
   border-radius: 4px;
 }
 
+.requests-table td:last-child {
+  white-space: nowrap;
+}
+
 .icon-button:hover,
 .icon-button:focus-visible,
 .dialog-close-button:hover,
@@ -203,6 +207,67 @@
 .request-details dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.request-action-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.request-action-form label {
+  font-weight: 600;
+}
+
+.request-action-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #768692;
+  border-radius: 4px;
+  padding: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.request-action-form textarea:focus {
+  outline: 3px solid #ffeb3b;
+  outline-offset: 0;
+  border-color: #212b32;
+}
+
+.request-error-message {
+  margin: 0;
+  color: #a11b12;
+}
+
+.request-status-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.request-status-button {
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.request-status-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.request-status-button.approve {
+  background: #007f3b;
+}
+
+.request-status-button.reject {
+  background: #d5281b;
 }
 
 .visually-hidden {
