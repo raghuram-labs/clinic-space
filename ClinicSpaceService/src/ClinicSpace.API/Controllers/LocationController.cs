@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicSpace.API.Controllers;
 [ApiController]
-// [Authorize]
+[Authorize]
 [Route("api/v1/location")]
 public class LocationController(ILocationService locationService) : ControllerBase
 {
