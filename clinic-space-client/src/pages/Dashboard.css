@@ -30,3 +30,214 @@
 .dashboard-content {
   padding: 24px;
 }
+
+.dashboard-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.dashboard-title-row h2,
+.dashboard-title-row p,
+.requests-section h3 {
+  margin-top: 0;
+}
+
+.new-request-button {
+  background: #005eb8;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+}
+
+.new-request-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.requests-section {
+  margin-top: 24px;
+}
+
+.requests-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #d8dde0;
+  border-radius: 4px;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.requests-table th,
+.requests-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #d8dde0;
+}
+
+.requests-table th {
+  background: #f3f5f6;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.requests-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.icon-button,
+.dialog-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #005eb8;
+  cursor: pointer;
+}
+
+.icon-button {
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible,
+.dialog-close-button:hover,
+.dialog-close-button:focus-visible {
+  background: #e8f1f8;
+}
+
+.request-action-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.empty-requests {
+  padding: 20px;
+  background: #f3f5f6;
+  border-left: 4px solid #768692;
+}
+
+.request-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: #fff1f0;
+  border-left: 4px solid #d5281b;
+}
+
+.request-error button {
+  background: #fff;
+  border: 1px solid #d5281b;
+  border-radius: 4px;
+  color: #a11b12;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.request-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgb(0 0 0 / 55%);
+}
+
+.request-dialog {
+  width: min(680px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 25%);
+}
+
+.request-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.request-dialog-header h2 {
+  margin: 0;
+}
+
+.dialog-close-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  font-size: 1.5rem;
+}
+
+.request-details {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 2fr;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.request-details dt {
+  font-weight: 600;
+}
+
+.request-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .dashboard-title-row {
+    align-items: center;
+  }
+
+  .dashboard-content {
+    padding: 16px;
+  }
+
+  .request-dialog-backdrop {
+    padding: 12px;
+  }
+
+  .request-dialog {
+    padding: 18px;
+  }
+
+  .request-details {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .request-details dd {
+    margin-bottom: 10px;
+  }
+}
