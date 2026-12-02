@@ -25,6 +25,13 @@ public sealed class ClinicSpaceDbContext(DbContextOptions<ClinicSpaceDbContext> 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClinicSpaceDbContext).Assembly);
 
         var seededAt = new DateTime(2026, 12, 2, 0, 0, 0, DateTimeKind.Utc);
+        modelBuilder.Entity<Budget>().HasData(
+            new Budget { Id = 1000, FirstName = "Lee", LastName = "Wilson", EmailId = "lee.wilson@example.nhs.uk", CostCode = 1010, Status = UserStatus.Active, CreatedAt = seededAt, UpdatedAt = seededAt },
+            new Budget { Id = 1001, FirstName = "Casey", LastName = "Hughes", EmailId = "casey.hughes@example.nhs.uk", CostCode = 1020, Status = UserStatus.Active, CreatedAt = seededAt, UpdatedAt = seededAt },
+            new Budget { Id = 1002, FirstName = "Taylor", LastName = "Patel", EmailId = "taylor.patel@example.nhs.uk", CostCode = 1030, Status = UserStatus.Active, CreatedAt = seededAt, UpdatedAt = seededAt },
+            new Budget { Id = 1003, FirstName = "Drew", LastName = "Cooper", EmailId = "drew.cooper@example.nhs.uk", CostCode = 1040, Status = UserStatus.Active, CreatedAt = seededAt, UpdatedAt = seededAt }
+        );
+
         modelBuilder.Entity<User>().HasData(
             new User { Id = "MP1000", FirstName = "Pat", LastName = "Jones", EmailId = "pat.jones@example.nhs.uk", Role = UserRole.Admin, Status = UserStatus.Active, Password = "AdminPass123", CreatedAt = seededAt, UpdatedAt = seededAt },
             new User { Id = "MP1001", FirstName = "Aman", LastName = "Singh", EmailId = "aman.singh@example.nhs.uk", Role = UserRole.Admin, Status = UserStatus.Active, Password = "AdminPass123", CreatedAt = seededAt, UpdatedAt = seededAt },

@@ -79,6 +79,52 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_budgets_CostCode_Range", "\"CostCode\" BETWEEN 1000 AND 999999");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1000,
+                            CostCode = 1010,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "lee.wilson@example.nhs.uk",
+                            FirstName = "Lee",
+                            LastName = "Wilson",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            CostCode = 1020,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "casey.hughes@example.nhs.uk",
+                            FirstName = "Casey",
+                            LastName = "Hughes",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            CostCode = 1030,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "taylor.patel@example.nhs.uk",
+                            FirstName = "Taylor",
+                            LastName = "Patel",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            CostCode = 1040,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "drew.cooper@example.nhs.uk",
+                            FirstName = "Drew",
+                            LastName = "Cooper",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Building", b =>
