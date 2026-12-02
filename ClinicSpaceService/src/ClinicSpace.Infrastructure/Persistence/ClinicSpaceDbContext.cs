@@ -35,5 +35,110 @@ public sealed class ClinicSpaceDbContext(DbContextOptions<ClinicSpaceDbContext> 
             new User { Id = "MP1006", FirstName = "Sara", LastName = "Khan", EmailId = "sara.khan@example.nhs.uk", Role = UserRole.Staff, Status = UserStatus.Active, Password = "Password123!", CreatedAt = seededAt, UpdatedAt = seededAt },
             new User { Id = "MP1007", FirstName = "Jamie", LastName = "Clarke", EmailId = "jamie.clarke@example.nhs.uk", Role = UserRole.Staff, Status = UserStatus.Active, Password = "Password123!", CreatedAt = seededAt, UpdatedAt = seededAt }
         );
+
+        var regionNames = new[]
+        {
+            "Staffordshire",
+            "Shropshire",
+            "West Midlands",
+            "Worcestershire",
+            "Warwickshire",
+            "Derbyshire",
+            "Nottinghamshire",
+            "Leicestershire",
+            "Northamptonshire",
+            "Lincolnshire",
+            "Herefordshire"
+        };
+        modelBuilder.Entity<Region>().HasData(
+            regionNames.Select((name, index) => new Region { Id = index + 1, Name = name }));
+
+        var sites = new (int RegionId, string Name)[]
+        {
+            (1, "Stafford Community Health Hub"),
+            (1, "Cannock Wellbeing Campus"),
+            (2, "Shrewsbury Integrated Care Centre"),
+            (2, "Oswestry Community Clinic"),
+            (3, "Birmingham South Health Centre"),
+            (3, "Dudley Community Hospital Site"),
+            (4, "Worcester Riverside Clinic"),
+            (4, "Redditch Health & Wellbeing Centre"),
+            (5, "Nuneaton Wellbeing Hub"),
+            (5, "Leamington Spa Community Clinic"),
+            (6, "Derby City Health Hub"),
+            (6, "Chesterfield Community Clinic"),
+            (7, "Nottingham North Community Centre"),
+            (7, "Mansfield Health Hub"),
+            (8, "Leicester Central Clinic"),
+            (8, "Loughborough Health Campus"),
+            (9, "Northampton East Clinic"),
+            (9, "Kettering Community Health Hub"),
+            (10, "Lincoln City Clinic"),
+            (10, "Boston Community Health Centre"),
+            (11, "Hereford Community Clinic"),
+            (11, "Ross-on-Wye Health Hub")
+        };
+        modelBuilder.Entity<Site>().HasData(
+            sites.Select((site, index) => new Site
+            {
+                Id = index + 1,
+                RegionId = site.RegionId,
+                Name = site.Name
+            }));
+
+        var buildings = new (int SiteId, string Name)[]
+        {
+            (1, "Alder House"),
+            (1, "Birch House"),
+            (2, "Cedar House"),
+            (2, "Hawthorn House"),
+            (3, "Rowan House"),
+            (3, "Willow House"),
+            (4, "Sycamore House"),
+            (4, "Beech House"),
+            (5, "Chestnut House"),
+            (5, "Linden House"),
+            (6, "Maple House"),
+            (6, "Oak House"),
+            (7, "Ash House"),
+            (7, "Elm House"),
+            (8, "Juniper House"),
+            (8, "Yew House"),
+            (9, "Hazel House"),
+            (9, "Ivy House"),
+            (10, "Heather House"),
+            (10, "Bracken House"),
+            (11, "Fern House"),
+            (11, "Meadow House"),
+            (12, "Brook House"),
+            (12, "Riverside House"),
+            (13, "Hilltop House"),
+            (13, "Parkview House"),
+            (14, "Orchard House"),
+            (14, "Rosewood House"),
+            (15, "Stonebridge House"),
+            (15, "Kingsgate House"),
+            (16, "Queensgate House"),
+            (16, "Regent House"),
+            (17, "Victoria House"),
+            (17, "Churchill House"),
+            (18, "Cavendish House"),
+            (18, "Lichfield House"),
+            (19, "Tamworth House"),
+            (19, "Trent House"),
+            (20, "Severn House"),
+            (20, "Avon House"),
+            (21, "Meridian House"),
+            (21, "Northgate House"),
+            (22, "Southgate House"),
+            (22, "Westfield House")
+        };
+        modelBuilder.Entity<Building>().HasData(
+            buildings.Select((building, index) => new Building
+            {
+                Id = index + 1,
+                SiteId = building.SiteId,
+                Name = building.Name
+            }));
     }
 }
