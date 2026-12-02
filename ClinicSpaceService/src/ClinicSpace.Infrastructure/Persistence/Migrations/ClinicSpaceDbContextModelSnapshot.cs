@@ -79,6 +79,52 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_budgets_CostCode_Range", "\"CostCode\" BETWEEN 1000 AND 999999");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1000,
+                            CostCode = 1010,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "lee.wilson@example.nhs.uk",
+                            FirstName = "Lee",
+                            LastName = "Wilson",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            CostCode = 1020,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "casey.hughes@example.nhs.uk",
+                            FirstName = "Casey",
+                            LastName = "Hughes",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            CostCode = 1030,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "taylor.patel@example.nhs.uk",
+                            FirstName = "Taylor",
+                            LastName = "Patel",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            CostCode = 1040,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "drew.cooper@example.nhs.uk",
+                            FirstName = "Drew",
+                            LastName = "Cooper",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Building", b =>
@@ -102,6 +148,272 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("buildings", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Alder House",
+                            SiteId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Birch House",
+                            SiteId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Cedar House",
+                            SiteId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Hawthorn House",
+                            SiteId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Rowan House",
+                            SiteId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Willow House",
+                            SiteId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Sycamore House",
+                            SiteId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Beech House",
+                            SiteId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Chestnut House",
+                            SiteId = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Linden House",
+                            SiteId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Maple House",
+                            SiteId = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Oak House",
+                            SiteId = 6
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "Ash House",
+                            SiteId = 7
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Elm House",
+                            SiteId = 7
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Juniper House",
+                            SiteId = 8
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "Yew House",
+                            SiteId = 8
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Name = "Hazel House",
+                            SiteId = 9
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Name = "Ivy House",
+                            SiteId = 9
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Name = "Heather House",
+                            SiteId = 10
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Name = "Bracken House",
+                            SiteId = 10
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Name = "Fern House",
+                            SiteId = 11
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Name = "Meadow House",
+                            SiteId = 11
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Name = "Brook House",
+                            SiteId = 12
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Name = "Riverside House",
+                            SiteId = 12
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Name = "Hilltop House",
+                            SiteId = 13
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Name = "Parkview House",
+                            SiteId = 13
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Name = "Orchard House",
+                            SiteId = 14
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Name = "Rosewood House",
+                            SiteId = 14
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Name = "Stonebridge House",
+                            SiteId = 15
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Name = "Kingsgate House",
+                            SiteId = 15
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Name = "Queensgate House",
+                            SiteId = 16
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Name = "Regent House",
+                            SiteId = 16
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Name = "Victoria House",
+                            SiteId = 17
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Name = "Churchill House",
+                            SiteId = 17
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Name = "Cavendish House",
+                            SiteId = 18
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Name = "Lichfield House",
+                            SiteId = 18
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Name = "Tamworth House",
+                            SiteId = 19
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Name = "Trent House",
+                            SiteId = 19
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Name = "Severn House",
+                            SiteId = 20
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Name = "Avon House",
+                            SiteId = 20
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Name = "Meridian House",
+                            SiteId = 21
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Name = "Northgate House",
+                            SiteId = 21
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Name = "Southgate House",
+                            SiteId = 22
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Name = "Westfield House",
+                            SiteId = 22
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.ClinicalSpaceRequest", b =>
@@ -217,6 +529,63 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("regions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Staffordshire"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Shropshire"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "West Midlands"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Worcestershire"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Warwickshire"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Derbyshire"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Nottinghamshire"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Leicestershire"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Northamptonshire"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Lincolnshire"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Herefordshire"
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Site", b =>
@@ -240,6 +609,140 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("sites", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Stafford Community Health Hub",
+                            RegionId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Cannock Wellbeing Campus",
+                            RegionId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Shrewsbury Integrated Care Centre",
+                            RegionId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Oswestry Community Clinic",
+                            RegionId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Birmingham South Health Centre",
+                            RegionId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Dudley Community Hospital Site",
+                            RegionId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Worcester Riverside Clinic",
+                            RegionId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Redditch Health & Wellbeing Centre",
+                            RegionId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Nuneaton Wellbeing Hub",
+                            RegionId = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Leamington Spa Community Clinic",
+                            RegionId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Derby City Health Hub",
+                            RegionId = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Chesterfield Community Clinic",
+                            RegionId = 6
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "Nottingham North Community Centre",
+                            RegionId = 7
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Mansfield Health Hub",
+                            RegionId = 7
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Leicester Central Clinic",
+                            RegionId = 8
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "Loughborough Health Campus",
+                            RegionId = 8
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Name = "Northampton East Clinic",
+                            RegionId = 9
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Name = "Kettering Community Health Hub",
+                            RegionId = 9
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Name = "Lincoln City Clinic",
+                            RegionId = 10
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Name = "Boston Community Health Centre",
+                            RegionId = 10
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Name = "Hereford Community Clinic",
+                            RegionId = 11
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Name = "Ross-on-Wye Health Hub",
+                            RegionId = 11
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.User", b =>
@@ -288,6 +791,104 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("users", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "MP1000",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "pat.jones@example.nhs.uk",
+                            FirstName = "Pat",
+                            LastName = "Jones",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1001",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "aman.singh@example.nhs.uk",
+                            FirstName = "Aman",
+                            LastName = "Singh",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1002",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "jordan.brown@example.nhs.uk",
+                            FirstName = "Jordan",
+                            LastName = "Brown",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1003",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "riley.green@example.nhs.uk",
+                            FirstName = "Riley",
+                            LastName = "Green",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1004",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "alex.evans@example.nhs.uk",
+                            FirstName = "Alex",
+                            LastName = "Evans",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1005",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "morgan.wood@example.nhs.uk",
+                            FirstName = "Morgan",
+                            LastName = "Wood",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1006",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "sara.khan@example.nhs.uk",
+                            FirstName = "Sara",
+                            LastName = "Khan",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1007",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "jamie.clarke@example.nhs.uk",
+                            FirstName = "Jamie",
+                            LastName = "Clarke",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Building", b =>
