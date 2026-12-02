@@ -288,6 +288,104 @@ namespace ClinicSpace.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("users", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "MP1000",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "pat.jones@example.nhs.uk",
+                            FirstName = "Pat",
+                            LastName = "Jones",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1001",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "aman.singh@example.nhs.uk",
+                            FirstName = "Aman",
+                            LastName = "Singh",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1002",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "jordan.brown@example.nhs.uk",
+                            FirstName = "Jordan",
+                            LastName = "Brown",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1003",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "riley.green@example.nhs.uk",
+                            FirstName = "Riley",
+                            LastName = "Green",
+                            Password = "AdminPass123",
+                            Role = 0,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1004",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "alex.evans@example.nhs.uk",
+                            FirstName = "Alex",
+                            LastName = "Evans",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1005",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "morgan.wood@example.nhs.uk",
+                            FirstName = "Morgan",
+                            LastName = "Wood",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1006",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "sara.khan@example.nhs.uk",
+                            FirstName = "Sara",
+                            LastName = "Khan",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = "MP1007",
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EmailId = "jamie.clarke@example.nhs.uk",
+                            FirstName = "Jamie",
+                            LastName = "Clarke",
+                            Password = "Password123!",
+                            Role = 1,
+                            Status = 0,
+                            UpdatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ClinicSpace.Domain.Entities.Building", b =>
